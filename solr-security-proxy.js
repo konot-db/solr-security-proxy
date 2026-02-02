@@ -18,7 +18,7 @@ function preprocessQueryParams(query) {
       processedQuery[key] = fields.map(function(field) {
         if (typeof field === 'string' && field.match(/^{!.*}/)) {
           var match = field.match(/^{!.*?}(.*)$/);
-          return match ? match[1] : field; // Extract field name
+          return match ? match[1] : field;
         }
         return field;
       });
@@ -37,7 +37,7 @@ function preprocessQueryParams(query) {
  */
 var validateRequest = function(request, options) {
   var parsedUrl = url.parse(request.url, true);
-  parsedUrl.query = preprocessQueryParams(parsedUrl.query); // Preprocess query params
+  parsedUrl.query = preprocessQueryParams(parsedUrl.query);
   request.url = url.format({
     pathname: parsedUrl.pathname,
     query: parsedUrl.query
